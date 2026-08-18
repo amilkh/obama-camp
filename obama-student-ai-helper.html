@@ -1,0 +1,158 @@
+<title>観光調査 AI活用ヘルパー</title>
+<style>
+  :root{
+    --bg:#f4f7f9; --card:#ffffff; --ink:#182430; --muted:#5b6b78;
+    --navy:#12408f; --teal:#0e7c74; --teal-soft:#e2f1ef; --line:#dde5ec;
+    --sans:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0e1519; --card:#161f26; --ink:#e7eef3; --muted:#93a4b0;
+    --navy:#6ea0ff; --teal:#49b7ae; --teal-soft:#12302d; --line:#26333c;}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;padding:0 0 40px}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  header{background:var(--navy);color:#fff;padding:22px 16px 24px;margin-bottom:18px}
+  header .in{max-width:640px;margin:0 auto}
+  header h1{font-size:1.5rem;line-height:1.2}
+  header p{font-size:.9rem;opacity:.9;margin-top:6px}
+  h2{font-size:1.05rem;color:var(--teal);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+  h2 .num{background:var(--teal);color:#fff;width:24px;height:24px;border-radius:50%;
+    display:grid;place-items:center;font-size:.85rem;flex:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .en{color:var(--muted);font-size:.85em}
+  .step{display:flex;gap:12px;margin-bottom:12px}
+  .step:last-child{margin-bottom:0}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--teal-soft);color:var(--teal);
+    font-weight:700;display:grid;place-items:center;font-size:.9rem}
+  .step .tx{font-size:.95rem}
+  .prompt{background:var(--teal-soft);border-radius:10px;padding:12px;margin-top:10px;position:relative}
+  .prompt pre{white-space:pre-wrap;font-family:inherit;font-size:.9rem;color:var(--ink)}
+  .copy{margin-top:10px;width:100%;background:var(--teal);color:#fff;border:none;border-radius:9px;
+    padding:11px;font-size:.95rem;font-weight:600;cursor:pointer;font-family:inherit}
+  .copy:active{transform:scale(.99)}
+  .copy.done{background:var(--navy)}
+  .cheat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:460px){.cheat{grid-template-columns:1fr}}
+  .cheat .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .cheat h3{font-size:.9rem;color:var(--navy);margin-bottom:6px}
+  .cheat ul{list-style:none;font-size:.85rem}
+  .cheat li{padding-left:14px;position:relative;margin-bottom:4px}
+  .cheat li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+  .warn{font-size:.9rem}
+  .warn li{margin-bottom:8px;padding-left:22px;position:relative;list-style:none}
+  .warn li::before{content:"!";position:absolute;left:0;top:0;background:#c0202a;color:#fff;
+    width:18px;height:18px;border-radius:50%;font-size:.75rem;display:grid;place-items:center;font-weight:800}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:20px}
+</style>
+
+<header><div class="in">
+  <h1>観光調査 AI活用ヘルパー</h1>
+  <p>集めたデータを、その場でAIが分析。<span class="en">Turn your survey data into insight, on the spot.</span></p>
+</div></header>
+
+<div class="wrap">
+
+  <h2><span class="num">1</span>使い方 / How to use</h2>
+  <div class="card">
+    <div class="step"><span class="n">1</span><span class="tx">スマホ/PCで生成AI（ChatGPT等）を開く<br><span class="en">Open a generative-AI tool</span></span></div>
+    <div class="step"><span class="n">2</span><span class="tx">集めたアンケートの自由記述をコピー<br><span class="en">Copy the open-ended answers you collected</span></span></div>
+    <div class="step"><span class="n">3</span><span class="tx">下のプロンプトを貼り、回答を続けて貼って送信<br><span class="en">Paste a prompt below, add your answers, send</span></span></div>
+  </div>
+
+  <h2><span class="num">2</span>コピペ用プロンプト / Prompts</h2>
+
+  <div class="card">
+    <b>A. 自由記述を分析する</b> <span class="en">Analyze open-ended answers</span>
+    <div class="prompt"><pre id="p1">あなたは観光マーケターです。
+以下は小浜を訪れた観光客の自由記述です。
+1) 上位5テーマに分類し、件数を出す
+2) 各テーマの代表的な声を1つ引用
+3) 再訪・回遊につながる示唆を3つ
+
+［ここに回答を貼り付け］</pre></div>
+    <button class="copy" data-t="p1">コピー / Copy</button>
+  </div>
+
+  <div class="card">
+    <b>B. アンケート項目をつくる</b> <span class="en">Draft survey questions</span>
+    <div class="prompt"><pre id="p2">あなたは観光調査の専門家です。
+「川崎エリアの回遊促進」を調べるための
+アンケート項目を10問つくってください。
+選択式と自由記述をバランスよく、
+観光客が答えやすい表現でお願いします。</pre></div>
+    <button class="copy" data-t="p2">コピー / Copy</button>
+  </div>
+
+  <div class="card">
+    <b>C. 満足・不満を仕分ける</b> <span class="en">Sort positive / negative</span>
+    <div class="prompt"><pre id="p3">以下の観光客の声を、
+「満足」「不満」「その他」に分けて、
+それぞれの件数と主な理由をまとめてください。
+
+［ここに回答を貼り付け］</pre></div>
+    <button class="copy" data-t="p3">コピー / Copy</button>
+  </div>
+
+  <p class="en" style="margin:-4px 0 4px">ヒント：英語で答えてほしい時は「in English」、日本語なら「日本語で」と足す。 / Add "in English" or "日本語で" to set the output language.</p>
+
+  <h2><span class="num">3</span>何を集める？ / What to collect</h2>
+  <div class="cheat">
+    <div class="box">
+      <h3>① 川崎の回遊</h3>
+      <ul>
+        <li>移動経路・立寄り地点</li>
+        <li>滞在時間</li>
+        <li>SNS投稿（#小浜）</li>
+        <li>属性（誰が）</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>② ドラマ観光</h3>
+      <ul>
+        <li>来訪前後の消費</li>
+        <li>口コミ・レビュー</li>
+        <li>自由記述</li>
+        <li>再訪意向</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="num">4</span>公開データも使う / Open data</h2>
+  <div class="card">
+    <p style="font-size:.92rem;margin-bottom:12px">アンケートに加えて、行政の公開データをAIに読ませると分析が一段深まります。<span class="en">Combine your survey with open government data for deeper analysis.</span></p>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+      <li><a href="https://www.fuku-e.com/FTAS" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600;text-decoration:none">FTAS 福井県観光データ分析システム ↗</a><br><span class="en">福井の観光データ（人流・消費）</span></li>
+      <li><a href="https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/index.html" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600;text-decoration:none">福井県オープンデータライブラリ ↗</a><br><span class="en">県の統計・観光データ</span></li>
+      <li><a href="https://resas.go.jp/" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600;text-decoration:none">RESAS 地域経済分析システム ↗</a><br><span class="en">人流・観光・産業</span></li>
+      <li><a href="https://v-resas.go.jp/" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600;text-decoration:none">V-RESAS ↗</a><br><span class="en">観光・消費の最新動向</span></li>
+      <li><a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600;text-decoration:none">e-Stat 政府統計 ↗</a><br><span class="en">人口・基礎統計</span></li>
+    </ul>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:12px">使い方：ダウンロードしたデータを、上のプロンプトと一緒にAIに貼る。<span class="en">Paste downloaded data into AI with a prompt above.</span></p>
+  </div>
+
+  <h2><span class="num">5</span>注意 / Cautions</h2>
+  <div class="card">
+    <ul class="warn">
+      <li>出力を鵜呑みにしない。必ず自分で確認。<span class="en">Verify the output.</span></li>
+      <li>数字・出典は裏を取る。<span class="en">Check figures and sources.</span></li>
+      <li>個人情報・顔写真は入れない。<span class="en">Never input personal data or faces.</span></li>
+      <li>言葉より行動。<span class="en">Actions speak louder than words.</span></li>
+    </ul>
+  </div>
+
+  <footer>困ったら現地でカンザダまで。<br>Stuck? Find Amil on site. 🐟</footer>
+</div>
+
+<script>
+  document.querySelectorAll(".copy").forEach(b=>{
+    b.addEventListener("click",async()=>{
+      const t=document.getElementById(b.dataset.t).innerText;
+      try{await navigator.clipboard.writeText(t);}catch(e){
+        const r=document.createRange();r.selectNode(document.getElementById(b.dataset.t));
+        getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand("copy");getSelection().removeAllRanges();}
+      const o=b.textContent;b.textContent="コピーしました ✓ / Copied";b.classList.add("done");
+      setTimeout(()=>{b.textContent=o;b.classList.remove("done");},1600);
+    });
+  });
+</script>
